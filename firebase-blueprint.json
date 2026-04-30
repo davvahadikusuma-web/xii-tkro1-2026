@@ -1,0 +1,56 @@
+{
+  "entities": {
+    "Student": {
+      "title": "Student",
+      "description": "Student profile data",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "nickname": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "bio": { "type": "string" },
+        "quotes": { "type": "string" },
+        "instagram": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["name", "photoUrl", "bio", "quotes", "createdAt"]
+    },
+    "GalleryImage": {
+      "title": "Gallery Image",
+      "description": "Image in the class gallery",
+      "type": "object",
+      "properties": {
+        "url": { "type": "string" },
+        "caption": { "type": "string" },
+        "date": { "type": "number" }
+      },
+      "required": ["url", "caption", "date"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Guestbook message",
+      "type": "object",
+      "properties": {
+        "author": { "type": "string" },
+        "content": { "type": "string" },
+        "approved": { "type": "boolean" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["author", "content", "approved", "createdAt"]
+    }
+  },
+  "firestore": {
+    "students/{studentId}": {
+      "schema": "Student",
+      "description": "Collection of student profiles"
+    },
+    "gallery/{imageId}": {
+      "schema": "GalleryImage",
+      "description": "Collection of gallery images"
+    },
+    "messages/{messageId}": {
+      "schema": "Message",
+      "description": "Collection of guestbook messages"
+    }
+  }
+}

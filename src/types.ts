@@ -22,7 +22,7 @@ export interface Message {
   id: string;
   author: string;
   content: string;
-  isApproved: boolean;
+  approved: boolean;
   createdAt: number;
 }
 

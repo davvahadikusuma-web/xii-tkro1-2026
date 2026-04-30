@@ -4,29 +4,33 @@ import { useNavigate } from 'react-router-dom';
 import { Lock, Eye, EyeOff, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 
+import { signInWithPopup, GoogleAuthProvider } from 'firebase/auth';
+import { auth } from '@/lib/firebase';
+
 export function AdminLogin() {
-  const [showPassword, setShowPassword] = React.useState(false);
   const [isLoading, setIsLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
-  const [email, setEmail] = React.useState('');
-  const [password, setPassword] = React.useState('');
   const navigate = useNavigate();
 
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleGoogleLogin = async () => {
     setIsLoading(true);
     setError(null);
-
-    // Simulate login delay
-    setTimeout(() => {
-      setIsLoading(false);
-      if (email === 'davvahadikusuma@gmail.com' && password === '200708') {
+    const provider = new GoogleAuthProvider();
+    
+    try {
+      const result = await signInWithPopup(auth, provider);
+      if (result.user.email === 'davvahadikusuma@gmail.com') {
         localStorage.setItem('isAdminAuthenticated', 'true');
         navigate('/admin/dashboard');
       } else {
-        setError('Email atau kata sandi yang Anda masukkan salah.');
+        setError('Akses ditolak. Email Anda tidak terdaftar sebagai admin.');
+        await auth.signOut();
       }
-    }, 1000);
+    } catch (err: any) {
+      setError('Gagal masuk: ' + err.message);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -48,7 +52,7 @@ export function AdminLogin() {
           <p className="text-white/40 text-sm uppercase tracking-[0.2em]">Khusus Pengelola XII TKRO 1</p>
         </div>
 
-        <form onSubmit={handleLogin} className="space-y-8">
+        <div className="space-y-6">
           {error && (
             <motion.div 
               initial={{ opacity: 0, y: -10 }}
@@ -59,50 +63,22 @@ export function AdminLogin() {
             </motion.div>
           )}
 
-          <div className="space-y-4">
-            <div>
-              <label className="block text-[10px] uppercase tracking-widest text-gold mb-2 font-semibold">Email Pengelola</label>
-              <input 
-                type="email" 
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full bg-black border border-gold/20 p-4 text-white focus:border-gold outline-none transition-colors font-sans font-light"
-                placeholder="admin@class2026.com"
-              />
-            </div>
-            <div className="relative">
-              <label className="block text-[10px] uppercase tracking-widest text-gold mb-2 font-semibold">Kata Sandi</label>
-              <input 
-                type={showPassword ? 'text' : 'password'} 
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full bg-black border border-gold/20 p-4 text-white focus:border-gold outline-none transition-colors font-sans font-light"
-                placeholder="••••••••"
-              />
-              <button 
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-4 bottom-4 text-white/40 hover:text-gold"
-              >
-                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-              </button>
-            </div>
-          </div>
-
           <Button 
-            type="submit" 
+            onClick={handleGoogleLogin} 
             disabled={isLoading}
             className="w-full group"
           >
             {isLoading ? 'Memproses...' : (
               <span className="flex items-center gap-2">
-                Masuk Dashboard <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                Masuk dengan Google <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
               </span>
             )}
           </Button>
-        </form>
+
+          <p className="text-white/20 text-[10px] text-center uppercase tracking-widest">
+            Pastikan Anda menggunakan email admin yang terdaftar
+          </p>
+        </div>
 
         <div className="mt-12 pt-8 border-t border-gold/5 text-center">
           <p className="text-white/20 text-[10px] uppercase tracking-widest mb-4">Butuh bantuan akses?</p>

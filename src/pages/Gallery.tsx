@@ -1,9 +1,11 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { MOCK_GALLERY } from '@/data/mock';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useGallery } from '@/hooks/useGallery';
 import { Maximize2, X } from 'lucide-react';
+import { Button } from '@/components/ui/Button';
 
 export function Gallery() {
+  const { images, loading, hasMore, loadMore } = useGallery();
   const [selectedImage, setSelectedImage] = React.useState<string | null>(null);
 
   return (
@@ -26,13 +28,13 @@ export function Gallery() {
           </motion.h1>
         </header>
 
-        <div className="columns-1 sm:columns-2 lg:columns-3 gap-8 space-y-8">
-          {MOCK_GALLERY.map((image, idx) => (
+        <div className="columns-1 sm:columns-2 lg:columns-3 gap-8 space-y-8 mt-20">
+          {images.map((image, idx) => (
             <motion.div
               key={image.id}
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
-              transition={{ delay: idx * 0.1 }}
+              transition={{ delay: (idx % 4) * 0.1 }}
               viewport={{ once: true }}
               className="relative group cursor-pointer overflow-hidden border border-gold/10"
               onClick={() => setSelectedImage(image.url)}
@@ -54,6 +56,18 @@ export function Gallery() {
             </motion.div>
           ))}
         </div>
+
+        {hasMore && (
+          <div className="mt-20 text-center">
+            <Button 
+              onClick={loadMore} 
+              disabled={loading}
+              className="px-12 py-4 border border-gold/20 hover:border-gold transition-all"
+            >
+              {loading ? 'Memuat...' : 'Lihat Lebih Banyak Foto'}
+            </Button>
+          </div>
+        )}
       </div>
 
       {/* Lightbox */}

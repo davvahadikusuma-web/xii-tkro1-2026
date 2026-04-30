@@ -1,18 +1,30 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { MOCK_STUDENTS } from '@/data/mock';
-import { Instagram, ArrowLeft, Quote } from 'lucide-react';
+import { useStudents, useStudent } from '@/hooks/useStudents';
+import { Instagram, ArrowLeft, Quote, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 
 export function StudentDetail() {
   const { id } = useParams<{ id: string }>();
-  const student = MOCK_STUDENTS.find(s => s.id === id);
+  const { student, loading, error } = useStudent(id);
 
-  if (!student) {
+  if (loading) {
+    return (
+      <div className="bg-black min-h-screen py-32 flex flex-col items-center justify-center">
+        <Loader2 className="w-12 h-12 text-gold animate-spin mb-4" />
+        <p className="text-white/40 tracking-widest uppercase text-xs">Memuat Profil...</p>
+      </div>
+    );
+  }
+
+  if (error || !student) {
     return (
       <div className="bg-black min-h-screen py-32 text-center">
-        <h2 className="text-white">Siswa tidak ditemukan</h2>
+        <h2 className="text-white text-2xl font-serif mb-6">{error || 'Siswa tidak ditemukan'}</h2>
+        <Link to="/students">
+          <Button variant="outline">Kembali ke Daftar</Button>
+        </Link>
       </div>
     );
   }

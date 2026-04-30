@@ -10,8 +10,8 @@ export function Home() {
   });
 
   React.useEffect(() => {
-    // Target date: June 1, 2026
-    const target = new Date('2026-06-01T00:00:00').getTime();
+    // Target date: 4 Mei 2026
+    const target = new Date('2026-05-04T00:00:00').getTime();
 
     const timer = setInterval(() => {
       const now = new Date().getTime();
@@ -102,7 +102,7 @@ export function Home() {
           </div>
           <div className="mt-12 text-center">
             <span className="text-white/20 text-xs uppercase tracking-widest font-sans flex items-center justify-center gap-2">
-              <Calendar size={14} className="text-gold" /> Menuju Kelulusan: 1 Juni 2026
+              <Calendar size={14} className="text-gold" /> Menuju Kelulusan: 4 Mei 2026
             </span>
           </div>
         </div>
@@ -169,7 +169,7 @@ export function Home() {
             "Perpisahan bukanlah akhir, melainkan awal dari perjalanan yang baru. Mari kita simpan setiap tawa dan air mata dalam ruang digital yang abadi ini."
           </motion.p>
           <div className="h-px w-20 bg-gold mx-auto mt-12 mb-4" />
-          <p className="font-serif text-gold text-lg tracking-widest">- Wali Kelas XII TKRO 1</p>
+          <p className="font-serif text-gold text-lg tracking-widest">- B. Fenny (Wali Kelas XII TKRO 1)</p>
         </div>
       </section>
     </div>

@@ -1,0 +1,60 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Default Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+             request.auth.token.email == "davvahadikusuma@gmail.com" ||
+             request.auth.uid == "WnTUzIPnQhh8uQZtbOM6c5KTiP63"
+      );
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128;
+    }
+
+    // --- Validation Helpers ---
+    
+    function isValidStudent(data) {
+      return data.name is string && data.photoUrl is string;
+    }
+
+    function isValidGalleryImage(data) {
+      return data.url is string && data.caption is string;
+    }
+
+    function isValidMessage(data) {
+      return data.author is string && data.content is string;
+    }
+
+    // --- Collections ---
+
+    match /students/{studentId} {
+      allow read: if true;
+      allow write: if isAdmin() && (!request.resource.data.keys().hasAll(['name']) || isValidStudent(request.resource.data));
+    }
+
+    match /gallery/{imageId} {
+      allow read: if true;
+      allow write: if isAdmin() && (!request.resource.data.keys().hasAll(['url']) || isValidGalleryImage(request.resource.data));
+    }
+
+    match /messages/{messageId} {
+      allow read: if true;
+      allow write: if isAdmin() || (
+        isValidMessage(request.resource.data) && 
+        request.resource.data.approved == false
+      );
+    }
+  }
+}

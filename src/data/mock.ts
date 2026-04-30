@@ -384,19 +384,4 @@ export const MOCK_GALLERY: GalleryImage[] = [
   }
 ];
 
-export const MOCK_MESSAGES: Message[] = [
-  {
-    id: 'm1',
-    author: 'Pak Heru (Wali Kelas)',
-    content: 'Kalian adalah angkatan yang luar biasa. Teruslah belajar dan jangan pernah menyerah.',
-    isApproved: true,
-    createdAt: Date.now(),
-  },
-  {
-    id: 'm2',
-    author: 'Siska (Kelas XII TKRO 2)',
-    content: 'Sukses terus ya buat TKRO 1! Kangen masa-masa kantin bareng.',
-    isApproved: true,
-    createdAt: Date.now(),
-  }
-];
+export const MOCK_MESSAGES: Message[] = [];

@@ -1,9 +1,12 @@
 import { motion } from 'framer-motion';
-import { MOCK_STUDENTS } from '@/data/mock';
+import { useStudents } from '@/hooks/useStudents';
 import { Link } from 'react-router-dom';
 import { Instagram, Mail } from 'lucide-react';
+import { Button } from '@/components/ui/Button';
 
 export function Students() {
+  const { students, loading, hasMore, loadMore } = useStudents();
+
   return (
     <div className="bg-black min-h-screen py-32 px-4">
       <div className="max-w-7xl mx-auto">
@@ -25,7 +28,7 @@ export function Students() {
         </header>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-px gap-y-px bg-gold/10 border border-gold/10">
-          {MOCK_STUDENTS.map((student, idx) => (
+          {students.map((student, idx) => (
             <motion.div
               key={student.id}
               initial={{ opacity: 0, y: 20 }}
@@ -66,6 +69,18 @@ export function Students() {
             </motion.div>
           ))}
         </div>
+
+        {hasMore && (
+          <div className="mt-20 text-center">
+            <Button 
+              onClick={loadMore} 
+              disabled={loading}
+              className="px-12 py-4 border border-gold/20 hover:border-gold transition-all"
+            >
+              {loading ? 'Memuat...' : 'Lihat Lebih Banyak Siswa'}
+            </Button>
+          </div>
+        )}
       </div>
     </div>
   );

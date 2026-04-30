@@ -9,6 +9,7 @@ import { Gallery } from './pages/Gallery';
 import { Messages } from './pages/Messages';
 import { AdminLogin } from './pages/Admin/Login';
 import { AdminDashboard } from './pages/Admin/Dashboard';
+import { QuotaBanner } from './components/ui/QuotaBanner';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -22,7 +23,8 @@ export default function App() {
   return (
     <Router>
       <ScrollToTop />
-      <div className="flex flex-col min-h-screen">
+      <div className="flex flex-col min-h-screen relative">
+        <QuotaBanner />
         <Navbar />
         <main className="flex-grow pt-20">
           <Routes>
