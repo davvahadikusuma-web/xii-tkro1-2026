@@ -41,12 +41,16 @@ service cloud.firestore {
 
     match /students/{studentId} {
       allow read: if true;
-      allow write: if isAdmin() && (!request.resource.data.keys().hasAll(['name']) || isValidStudent(request.resource.data));
+      allow create: if isAdmin() && isValidStudent(request.resource.data);
+      allow update: if isAdmin() && isValidStudent(request.resource.data);
+      allow delete: if isAdmin();
     }
 
     match /gallery/{imageId} {
       allow read: if true;
-      allow write: if isAdmin() && (!request.resource.data.keys().hasAll(['url']) || isValidGalleryImage(request.resource.data));
+      allow create: if isAdmin() && isValidGalleryImage(request.resource.data);
+      allow update: if isAdmin() && isValidGalleryImage(request.resource.data);
+      allow delete: if isAdmin();
     }
 
     match /messages/{messageId} {

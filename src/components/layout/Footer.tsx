@@ -21,7 +21,7 @@ export function Footer() {
 
         <div className="text-center md:text-right">
           <p className="text-xs text-white/30 tracking-widest uppercase">© 2026 XII TKRO 1</p>
-          <p className="text-[10px] text-white/20 mt-1 uppercase italic">Built for Eternity</p>
+          <p className="text-[10px] text-white/20 mt-1 uppercase italic">BY:DAVVA HADIKUSUMA</p>
         </div>
       </div>
     </footer>

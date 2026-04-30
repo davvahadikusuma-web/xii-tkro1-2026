@@ -191,11 +191,20 @@ export function AdminDashboard() {
   };
 
   const handleDeleteImage = async (id: string) => {
+    if (!id) {
+      console.error('Cannot delete image: Missing ID');
+      return;
+    }
+    
     if (window.confirm('Hapus foto ini dari galeri?')) {
       try {
+        console.log('Deleting gallery image:', id);
         await deleteDoc(doc(db, 'gallery', id));
+        // Update local state to avoid re-fetch and save quota
         setGallery(prev => prev.filter(img => img.id !== id));
+        alert('Foto berhasil dihapus dari galeri.');
       } catch (error) {
+        console.error('Error deleting image:', error);
         handleFirestoreError(error, OperationType.DELETE, `gallery/${id}`);
       }
     }
@@ -203,11 +212,14 @@ export function AdminDashboard() {
 
   const handleUpdateImage = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!editingImage) return;
+    if (!editingImage || !editingImage.id) {
+      console.error('Cannot update image: Missing editing data or ID');
+      return;
+    }
 
     try {
       setIsUploading(true);
-      console.log('Updating image...', editingImage.id);
+      console.log('Updating gallery image info...', editingImage.id);
       let url = editingImage.url;
 
       if (pendingFile) {
@@ -222,12 +234,16 @@ export function AdminDashboard() {
 
       await updateDoc(doc(db, 'gallery', editingImage.id), cleanData);
       
+      // Update local state
       setGallery(prev => prev.map(img => img.id === editingImage.id ? { ...img, ...cleanData } : img));
+      
+      // Reset state
       setEditingImage(null);
+      setIsAddingImage(false);
       setPendingFile(null);
-      alert('Foto galeri berhasil diperbarui!');
+      alert('Informasi foto berhasil diperbarui!');
     } catch (error) {
-      console.error('Error updating image:', error);
+      console.error('Error updating gallery image:', error);
       handleFirestoreError(error, OperationType.UPDATE, `gallery/${editingImage.id}`);
     } finally {
       setIsUploading(false);
@@ -514,18 +530,20 @@ export function AdminDashboard() {
                   {gallery.map(img => (
                     <div key={img.id} className="relative aspect-square border border-gold/10 group overflow-hidden bg-zinc-900">
                       <img src={img.url} className="w-full h-full object-cover transition-transform group-hover:scale-105" alt={img.caption} />
-                      <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
+                      <div className="absolute inset-0 bg-black/40 md:bg-black/60 md:opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
                         <button 
                           onClick={() => setEditingImage(img)}
-                          className="p-2 bg-white text-black rounded-full hover:bg-gold transition-colors"
+                          className="p-3 bg-white text-black rounded-full hover:bg-gold transition-all transform hover:scale-110 shadow-lg"
+                          title="Edit"
                         >
-                          <Edit size={16} />
+                          <Edit size={18} />
                         </button>
                         <button 
                           onClick={() => handleDeleteImage(img.id)}
-                          className="p-2 bg-red-500 text-white rounded-full hover:bg-red-600 transition-colors"
+                          className="p-3 bg-red-500 text-white rounded-full hover:bg-red-600 transition-all transform hover:scale-110 shadow-lg"
+                          title="Hapus"
                         >
-                          <Trash2 size={16} />
+                          <Trash2 size={18} />
                         </button>
                       </div>
                       <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/80 to-transparent">
